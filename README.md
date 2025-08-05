@@ -1,50 +1,149 @@
-# Welcome to your Expo app 👋
+# Shwe Bay Din - Astrology App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native astrology application built with Expo, featuring user authentication, horoscope readings, and personalized astrological insights.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **User Authentication**: Login, registration, and OTP verification
+- **Redux State Management**: Centralized state management with Redux Toolkit
+- **Persistent Storage**: User session persistence with Redux Persist
+- **Daily Horoscope**: Zodiac sign-based horoscope readings
+- **User Profile**: Personal information and account management
+- **Responsive Design**: Dark theme with golden accents
 
+## Tech Stack
+
+- **React Native** with Expo
+- **TypeScript** for type safety
+- **Redux Toolkit** for state management
+- **Redux Persist** for data persistence
+- **Expo Router** for navigation
+- **AsyncStorage** for local storage
+
+## API Endpoints
+
+The app integrates with the following API endpoints:
+
+### Authentication
+- **Login**: `POST https://baydin.pnpmyanmar.com/api/login`
+- **Register**: `POST https://baydin.pnpmyanmar.com/api/register`
+- **Send OTP**: `POST https://baydin.pnpmyanmar.com/api/send-otp`
+- **Verify OTP**: `POST https://baydin.pnpmyanmar.com/api/verify-otp`
+
+## Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd shwe-bay-din
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Run on specific platform**
+   ```bash
+   # iOS
+   npm run ios
+   
+   # Android
+   npm run android
+   
+   # Web
+   npm run web
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+├── app/
+│   ├── (tabs)/           # Main app tabs
+│   │   ├── index.tsx     # Home screen
+│   │   ├── horoscope.tsx # Horoscope screen
+│   │   └── profile.tsx   # Profile screen
+│   ├── auth/             # Authentication screens
+│   │   ├── login.tsx     # Login screen
+│   │   ├── register.tsx  # Registration screen
+│   │   └── otp-verification.tsx # OTP verification
+│   └── _layout.tsx       # Root layout with Redux Provider
+├── components/           # Reusable components
+├── hooks/               # Custom hooks
+├── store/               # Redux store and slices
+│   ├── index.ts         # Store configuration
+│   └── slices/
+│       └── authSlice.ts # Authentication slice
+└── constants/           # App constants
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Key Components
 
-## Learn more
+### Authentication Flow
+1. **Login Screen**: Phone number and password authentication
+2. **Registration Screen**: User registration with OTP verification
+3. **OTP Verification**: SMS-based verification system
 
-To learn more about developing your project with Expo, look at the following resources:
+### Main Features
+1. **Home Screen**: Dashboard with daily highlights and quick actions
+2. **Horoscope Screen**: Zodiac sign selection and daily readings
+3. **Profile Screen**: User information and account settings
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## State Management
 
-## Join the community
+The app uses Redux Toolkit for state management with the following slices:
 
-Join our community of developers creating universal apps.
+- **authSlice**: Handles user authentication, login, registration, and OTP verification
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Styling
+
+The app features a dark theme with:
+- Primary background: `#1a1a2e`
+- Secondary background: `#16213e`
+- Accent color: `#ffd700` (Golden)
+- Text colors: White and light gray variants
+
+## Development
+
+### Adding New Features
+1. Create new screens in the appropriate directory
+2. Add Redux slices for new state management needs
+3. Update navigation in `_layout.tsx` files
+4. Follow the existing styling patterns
+
+### API Integration
+All API calls are handled through Redux Toolkit's `createAsyncThunk` for consistent error handling and loading states.
+
+## Testing
+
+Run the app on different platforms to ensure compatibility:
+- iOS Simulator
+- Android Emulator
+- Web browser
+
+## Deployment
+
+The app can be deployed using Expo's build service:
+
+```bash
+# Build for production
+expo build:android
+expo build:ios
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.# react_native
